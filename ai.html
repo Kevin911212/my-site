@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Lin | AI 應用開發與電腦視覺工程師</title>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        cyber: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲動軸與進場動畫 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.6);
+        }
+
+        /* 捲動進場動畫樣式 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 背景科技網格 */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+    <!-- 導覽列 (Navigation Bar) -->
+    <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- 品牌名稱 -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-cyber-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        AI
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                        Alex<span class="text-brand-600 dark:text-cyber-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- 桌面版導覽連結 -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyber-400 transition-colors">關於我</a>
+                    <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyber-400 transition-colors">精選作品</a>
+                    <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyber-400 transition-colors">聯絡方式</a>
+                    
+                    <!-- 主題切換按鈕 -->
+                    <button id="theme-toggle-desktop" aria-label="切換深淺色主題" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <!-- Sun Icon (Dark Mode 下顯示) -->
+                        <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Moon Icon (Light Mode 下顯示) -->
+                        <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </nav>
+
+                <!-- 手機版控制按鈕 -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="theme-toggle-mobile" aria-label="切換深淺色主題" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="開啟選單" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">關於我</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">精選作品</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">聯絡方式</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 主視覺區 (Hero Section) -->
+        <section id="hero" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden bg-grid-pattern">
+            <!-- 裝飾光暈 -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-brand-500/15 dark:bg-brand-500/20 blur-[100px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-0 right-1/4 w-[350px] h-[250px] bg-cyber-500/15 dark:bg-cyber-500/15 blur-[90px] rounded-full pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs font-mono font-medium text-slate-600 dark:text-slate-300">Open to AI &amp; ML Engineering Opportunities</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+                    打造落地實務的<br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-500 to-cyber-500 dark:from-brand-400 dark:via-indigo-300 dark:to-cyber-400">
+                        智慧視覺與語言模型系統
+                    </span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-10">
+                    專注於 <strong class="text-slate-900 dark:text-white font-semibold">AI 應用開發</strong>、<strong class="text-slate-900 dark:text-white font-semibold">電腦視覺</strong>、<strong class="text-slate-900 dark:text-white font-semibold">LLM 微調</strong>與<strong class="text-slate-900 dark:text-white font-semibold">資料分析</strong>。擅長在硬體受限的環境下優化推論延遲，將前沿深度學習技術轉化為穩定可靠的產品方案。
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>瀏覽作品</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-cyber-400 text-slate-700 dark:text-slate-200 font-medium shadow-sm transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>聯絡我</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 個人介紹區 (About Me) -->
+        <section id="about" class="py-20 md:py-28 bg-white dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-12">
+                    <div class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-cyber-400 mb-2">01 // About Me</div>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">關於我</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- 個人簡介 -->
+                    <div class="lg:col-span-7 space-y-6 reveal">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-brand-600 dark:text-cyber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                工程背景與技術專長
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                                具備紮實的深度學習、Transformer/LLM 架構與 Python/PyTorch 實作基礎，擅長將 AI 模型落地於低延遲、硬體受限的實務環境，並具備資料清理、時間序列處理與視覺化分析能力。
+                            </p>
+                        </div>
+
+                        <!-- 興趣與特質 -->
+                        <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                </svg>
+                                興趣與工程特質
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                熱愛登山（百岳與裝備管理經歷）、跑步與騎行。在長時間的戶外挑戰與輕量化裝備規劃中，培養出結構化規劃與風險評估的工程思維，面對複雜的專案架構與資源限制也能保持冷靜、逐一拆解。
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">🏔️ 登山 / 百岳</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">🏃 跑步</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">🚴 騎行</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 技能標籤 (Tech Stack) -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="h-full p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-cyber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                    核心技術棧 (Tech Stack)
+                                </h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">涵蓋模型訓練、電腦視覺、LLM 應用與資料科學流程。</p>
+
+                                <div class="flex flex-wrap gap-2.5">
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Python</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">PyTorch</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">OpenCV</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">YOLO</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Transformer / LLM</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">RAG</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Ollama</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">XGBoost / LightGBM</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Pandas</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Google Colab</span>
+                                    <span class="px-3.5 py-2 rounded-xl text-sm font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm hover:border-brand-500 dark:hover:border-cyber-400 transition-colors">Git / GitHub</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-brand-600 dark:text-cyber-400">&lt; 5s</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">受限硬體推論延遲優化</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-brand-600 dark:text-cyber-400">100%</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">本地端隱私 RAG 部署</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 精選作品卡片區 (Projects Section) -->
+        <section id="projects" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <div class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-cyber-400 mb-2">02 // Selected Projects</div>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">精選作品</h2>
+                    </div>
+
+                    <!-- 分類篩選按鈕 -->
+                    <div id="filter-container" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-brand-600 text-white shadow-sm">
+                            全部
+                        </button>
+                        <button data-filter="cv" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-500 dark:hover:border-cyber-400">
+                            電腦視覺
+                        </button>
+                        <button data-filter="llm" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-500 dark:hover:border-cyber-400">
+                            LLM / AI Agent
+                        </button>
+                        <button data-filter="data" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-500 dark:hover:border-cyber-400">
+                            資料分析
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 專案卡片網格 (由 JS 動態渲染) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JS 會在這裡插入專案卡片 -->
+                </div>
+
+                <!-- 無篩選結果提示 -->
+                <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-slate-100/70 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700">
+                    <p class="text-slate-500 dark:text-slate-400 mb-3">此分類目前尚無公開展示專案，歡迎點選「全部」查看精選作品。</p>
+                    <button id="reset-filter-btn" class="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors">顯示全部作品</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 聯絡區 (Contact Section) -->
+        <section id="contact" class="py-20 md:py-28 bg-white dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal mb-12">
+                    <div class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-cyber-400 mb-2">03 // Get In Touch</div>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">聯絡方式</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- 左側聯絡資訊 -->
+                    <div class="lg:col-span-5 space-y-6 reveal">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            無論是 AI 模型開發合作、電腦視覺專案探討，或是技術交流與職缺機會，都歡迎透過以下管道與我聯繫。
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- Email 複製卡片 -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-cyber-400 flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Email</div>
+                                        <div id="email-text" class="text-sm font-mono font-medium text-slate-900 dark:text-white truncate">alex.lin.ai@example.com</div>
+                                    </div>
+                                </div>
+                                <button id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-cyber-400 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors shrink-0">
+                                    複製
+                                </button>
+                            </div>
+
+                            <!-- GitHub 連結卡片 -->
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-cyber-400 flex items-center justify-between gap-3 transition-colors group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">GitHub</div>
+                                        <div class="text-sm font-mono font-medium text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-cyber-400 transition-colors">github.com/alex-lin-ai</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 右側純前端驗證表單 -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">您的姓名 *</label>
+                                    <input type="text" id="name" placeholder="例如：王小明" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-cyber-400 transition-all">
+                                    <p id="name-error" class="hidden text-xs text-rose-500 mt-1.5">請輸入您的姓名</p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">電子郵件 *</label>
+                                    <input type="email" id="email" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-cyber-400 transition-all">
+                                    <p id="email-error" class="hidden text-xs text-rose-500 mt-1.5">請輸入有效的 Email 格式</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">訊息內容 *</label>
+                                <textarea id="message" rows="4" placeholder="請簡述您的合作需求或想交流的主題..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-cyber-400 transition-all resize-none"></textarea>
+                                <p id="message-error" class="hidden text-xs text-rose-500 mt-1.5">請輸入至少 5 個字的訊息內容</p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    ※ 本表單為純前端驗證展示，無連接後端伺服器。
+                                </span>
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-md shadow-brand-500/20 transition-all">
+                                    傳送訊息
+                                </button>
+                            </div>
+
+                            <!-- 模擬送出成功訊息 -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm flex items-start gap-2.5">
+                                <svg class="w-5 h-5 shrink-0 mt-0.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <strong class="font-semibold">表單驗證成功！（模擬送出）</strong>
+                                    <p class="mt-0.5 opacity-90">由於此為靜態 GitHub Pages 網站（無後端連線），資料不會實際寄出。歡迎直接點擊左側複製 Email 與我聯繫！</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 (Footer) -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                &copy; 2026 Alex Lin. Built with HTML, Tailwind CSS &amp; Vanilla JS.
+            </p>
+            <button id="back-to-top" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyber-400 transition-colors">
+                <span>回到頂部</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- 專案詳細說明 Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm opacity-0 transition-opacity duration-200">
+        <div id="modal-panel" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl transform scale-95 transition-transform duration-200">
+            <!-- Modal Header -->
+            <div class="sticky top-0 flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm z-10">
+                <div>
+                    <span id="modal-category" class="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-cyber-400 mb-1.5"></span>
+                    <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+                </div>
+                <button id="modal-close-btn" aria-label="關閉視窗" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6">
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">專案背景與核心亮點</h4>
+                    <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">關鍵技術與實作細節</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2.5">使用技術棧</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+            <div class="p-6 pt-0 flex justify-end">
+                <button id="modal-footer-close" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium transition-colors">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示訊息 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">已複製 Email 地址到剪貼簿！</span>
+    </div>
+
+    <script>
+        // --- 1. 專案資料 (Projects Data) ---
+        const projectsData = [
+            {
+                id: 'proj-clip-gpt',
+                category: 'llm',
+                categoryLabel: 'LLM / AI Agent',
+                title: '基於 CLIP 與 GPT 的智慧圖文與對話式助理系統',
+                subtitle: '大學畢業專題',
+                summary: '結合 CLIP 跨模態向量提取與微調後的 TinyLlama 模型，在硬體受限環境下將平均系統回應延遲壓低至 5 秒以內。',
+                description: '本專案為大學畢業專題，旨在打造一套能同時理解圖像內容與自然語言指令的對話式 AI 助理。針對邊緣運算與一般消費級硬體的記憶體限制，系統採用輕量化模型微調與向量快取策略，大幅提升推論效率。',
+                highlights: [
+                    '整合 OpenAI CLIP 進行跨模態圖文特徵提取與相似度檢索。',
+                    '微調輕量化語言模型 TinyLlama，降低 VRAM 佔用並維持對話品質。',
+                    '透過推論管線優化，在硬體受限環境下將平均系統回應延遲壓低至 5 秒以內。'
+                ],
+                tags: ['CLIP', 'TinyLlama', 'PyTorch', 'LLM Fine-tuning', 'Python'],
+                accentGradient: 'from-brand-500 to-indigo-600'
+            },
+            {
+                id: 'proj-yolo26-car',
+                category: 'cv',
+                categoryLabel: '電腦視覺',
+                title: 'YOLO26 車輛損傷偵測與租車比對系統',
+                subtitle: '物件偵測與自動化流程',
+                summary: '基於 YOLO26 訓練與驗證基準模型，探討資料集策略、LLM 整合及租車前後照片比對流程，並針對訓練超參數進行調優。',
+                description: '為解決租車產業人工驗車耗時且主觀的痛點，本專案建立了一套基於 YOLO26 的自動化車輛損傷偵測基準模型，並結合租車前後影像比對邏輯，探討如何透過 LLM 輔助產出結構化車況報告。',
+                highlights: [
+                    '基於 YOLO26 建立訓練與驗證管線，分析不同資料增強與標註策略對 mAP 的影響。',
+                    '系統化調優關鍵訓練超參數（包含 close_mosaic、patience、lr0 等）以防止過擬合。',
+                    '設計租車前後多角度照片的損傷比對流程，降低誤報率並提升檢驗一致性。'
+                ],
+                tags: ['YOLO26', 'OpenCV', 'PyTorch', 'Hyperparameter Tuning', 'LLM Integration'],
+                accentGradient: 'from-cyber-500 to-blue-600'
+            },
+            {
+                id: 'proj-local-rag',
+                category: 'llm',
+                categoryLabel: 'LLM / AI Agent',
+                title: '本地端 RAG 知識庫與 AI Agent 應用',
+                subtitle: '隱私優先的本地部署架構',
+                summary: '使用 Ollama 與 AnythingLLM 於 NVIDIA RTX 3050 Ti GPU 上部署本地 LLM 與檢索增強生成架構，兼顧資料隱私與實務推論效率。',
+                description: '在企業與個人處理機密文件的場景下，雲端 LLM API 往往伴隨資料外洩疑慮。本專案成功於筆電級 GPU（NVIDIA RTX 3050 Ti）建置完全離線的 RAG 知識庫與 AI Agent 應用環境。',
+                highlights: [
+                    '利用 Ollama 量化部署本地端開源大語言模型，最大化有限顯存的使用效率。',
+                    '整合 AnythingLLM 建構文件切塊（Chunking）、向量化索引與檢索增強生成（RAG）管線。',
+                    '兼顧 100% 本地資料隱私與實務上可接受的對話推論速度。'
+                ],
+                tags: ['Ollama', 'AnythingLLM', 'RAG', 'AI Agent', 'RTX 3050 Ti'],
+                accentGradient: 'from-emerald-500 to-teal-600'
+            }
+        ];
+
+        // --- 2. 主題切換 (Dark / Light Mode with localStorage) ---
+        const htmlEl = document.documentElement;
+        const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            } else {
+                htmlEl.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        initTheme();
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // --- 3. 手機版漢堡選單 ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // --- 4. 渲染與篩選作品卡片 ---
+        const projectsGrid = document.getElementById('projects-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        function renderProjects(filter = 'all') {
+            const filtered = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            projectsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                projectsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            projectsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-cyber-400/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="h-1.5 w-14 rounded-full bg-gradient-to-r ${project.accentGradient} mb-5"></div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                ${project.categoryLabel}
+                            </span>
+                            <span class="text-xs text-slate-400 dark:text-slate-500">${project.subtitle}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-cyber-400 transition-colors mb-3 leading-snug">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            ${project.summary}
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${project.tags.slice(0, 3).map(tag => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">${tag}</span>`).join('')}
+                            ${project.tags.length > 3 ? `<span class="px-2 py-0.5 rounded text-xs font-mono text-slate-400">+${project.tags.length - 3}</span>` : ''}
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-medium text-brand-600 dark:text-cyber-400">
+                            <span>查看詳細說明</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openModal(project));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(project);
+                    }
+                });
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        function setActiveFilter(filterValue) {
+            filterBtns.forEach(btn => {
+                const isActive = btn.dataset.filter === filterValue;
+                if (isActive) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-brand-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-500 dark:hover:border-cyber-400';
+                }
+            });
+            renderProjects(filterValue);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
+        });
+        resetFilterBtn.addEventListener('click', () => setActiveFilter('all'));
+
+        // 初次載入渲染全部作品
+        renderProjects('all');
+
+        // --- 5. 專案詳細說明 Modal ---
+        const modal = document.getElementById('project-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalFooterClose = document.getElementById('modal-footer-close');
+
+        function openModal(project) {
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-description').textContent = project.description;
+
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join('');
+
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${tag}</span>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+            });
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalFooterClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // --- 6. 複製 Email 與 Toast 提示 ---
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const emailText = document.getElementById('email-text').textContent.trim();
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimer;
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+            }, 2800);
+        }
+
+        copyEmailBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製 Email 地址到剪貼簿！');
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製。');
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // --- 7. 純前端聯絡表單驗證 ---
+        const contactForm = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const messageError = document.getElementById('message-error');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (nameInput.value.trim() === '') {
+                nameError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                nameError.classList.add('hidden');
+            }
+
+            if (!emailRegex.test(emailInput.value.trim())) {
+                emailError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                emailError.classList.add('hidden');
+            }
+
+            if (messageInput.value.trim().length < 5) {
+                messageError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                messageError.classList.add('hidden');
+            }
+
+            if (isValid) {
+                formSuccess.classList.remove('hidden');
+                contactForm.reset();
+                showToast('表單已通過前端驗證（模擬送出成功）');
+            } else {
+                formSuccess.classList.add('hidden');
+            }
+        });
+
+        // --- 8. 回到頂部按鈕 ---
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- 9. 捲動進場動畫 (IntersectionObserver) ---
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
