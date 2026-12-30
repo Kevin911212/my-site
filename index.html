@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>伊隆・馬斯克｜履歷範例</title>
-    <meta name="description" content="伊隆・馬斯克（Elon Musk）的履歷範例，教學用，依公開資料整理。" />
+    <title>你的姓名｜AI 與資料分析履歷</title>
+    <meta name="description" content="AI 應用開發與資料分析領域的個人履歷，涵蓋電腦視覺、LLM 微調、RAG 架構與數據分析專案。" />
     <link rel="icon" href="./favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,18 +70,15 @@
       }
 
       /* ---- Language visibility ---- */
-      /* EN elements hidden by default */
       [data-lang="en"] {
         display: none !important;
       }
-      /* In EN mode: hide ZH, show EN */
       body.en [data-lang="zh"] {
         display: none !important;
       }
       body.en [data-lang="en"] {
         display: revert !important;
       }
-      /* Exception: flex elements that need their display type restored */
       body.en div.section-title[data-lang="en"] {
         display: flex !important;
       }
@@ -675,7 +672,7 @@
         background: var(--accent);
       }
 
-      /* ---- Reference Cards ---- */
+      /* ---- Milestone / Reference Cards ---- */
       .refs-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -697,7 +694,7 @@
       }
 
       .ref-header {
-        margin-bottom: 14px;
+        margin-bottom: 4px;
       }
       .ref-name {
         font-weight: 700;
@@ -706,48 +703,9 @@
         margin-bottom: 2px;
       }
       .ref-company {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         color: var(--accent);
         font-weight: 600;
-      }
-
-      .ref-divider {
-        height: 1px;
-        background: var(--border);
-        margin-bottom: 14px;
-      }
-
-      .ref-contact {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
-
-      .ref-contact a {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--text-secondary);
-        text-decoration: none;
-        font-size: 0.825rem;
-        font-weight: 500;
-        transition: color 0.2s;
-        word-break: break-all;
-      }
-
-      .ref-contact a:hover {
-        color: var(--accent);
-      }
-      .ref-contact a:hover svg {
-        fill: var(--accent);
-      }
-
-      .ref-contact svg {
-        width: 13px;
-        height: 13px;
-        fill: var(--text-muted);
-        flex-shrink: 0;
-        transition: fill 0.2s;
       }
 
       /* ---- Extras ---- */
@@ -818,7 +776,6 @@
           display: none !important;
         }
 
-        /* Hero */
         .hero {
           padding: 24px 24px 18px !important;
           background: #111 !important;
@@ -856,7 +813,6 @@
           height: 11px !important;
         }
 
-        /* Layout */
         .container {
           max-width: 100% !important;
           padding: 0 20px !important;
@@ -877,7 +833,6 @@
           background: #ccc !important;
         }
 
-        /* Skills */
         .skills-grid {
           gap: 4px !important;
         }
@@ -890,7 +845,6 @@
           border-radius: 4px !important;
         }
 
-        /* Timeline */
         .timeline-item {
           padding-bottom: 10px !important;
           padding-left: 18px !important;
@@ -935,7 +889,6 @@
           margin-bottom: 2px !important;
         }
 
-        /* Language cards */
         .languages-grid {
           gap: 5px !important;
           grid-template-columns: repeat(3, 1fr) !important;
@@ -964,7 +917,6 @@
           background: #333 !important;
         }
 
-        /* Extras */
         .extras-list {
           gap: 5px !important;
         }
@@ -983,7 +935,6 @@
           height: 12px !important;
         }
 
-        /* References - clean 2-column grid */
         .refs-grid {
           display: grid !important;
           grid-template-columns: 1fr 1fr !important;
@@ -1004,20 +955,6 @@
         .ref-company {
           font-size: 0.7rem !important;
           color: #555 !important;
-        }
-        .ref-divider {
-          background: #e5e5e5 !important;
-          margin: 8px 0 !important;
-        }
-        .ref-contact a {
-          font-size: 0.68rem !important;
-          color: #333 !important;
-          gap: 5px !important;
-        }
-        .ref-contact svg {
-          fill: #666 !important;
-          width: 11px !important;
-          height: 11px !important;
         }
 
         @page {
@@ -1096,28 +1033,40 @@
     <div class="modal-overlay" id="contactModal" onclick="if (event.target === this) closeContactModal();">
       <div class="modal" role="dialog" aria-modal="true">
         <button class="modal-close" onclick="closeContactModal()" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" /></svg></button>
-        <h2 data-lang="zh">公開連結</h2><h2 data-lang="en">Public links</h2>
-        <p class="modal-subtitle" data-lang="zh">這是教學用的範例履歷，只列出公開的官方網站與帳號。</p><p class="modal-subtitle" data-lang="en">This is a sample résumé for teaching; only public official sites and accounts are listed.</p>
-        <div class="modal-contact-list"><a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
-<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">X（原 Twitter）</span><span data-lang="en">X (formerly Twitter)</span></span><span class="modal-contact-value">x.com/elonmusk</span></div></a><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
-<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">Tesla 官方網站</span><span data-lang="en">Tesla website</span></span><span class="modal-contact-value">tesla.com</span></div></a><a href="https://www.spacex.com" target="_blank" rel="noopener noreferrer" class="modal-contact-item"><div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
-<div class="modal-contact-text"><span class="modal-contact-label"><span data-lang="zh">SpaceX 官方網站</span><span data-lang="en">SpaceX website</span></span><span class="modal-contact-value">spacex.com</span></div></a></div>
+        <h2 data-lang="zh">聯絡方式與連結</h2><h2 data-lang="en">Contact &amp; Links</h2>
+        <p class="modal-subtitle" data-lang="zh">歡迎透過以下方式與我聯繫或瀏覽我的專案程式碼。</p><p class="modal-subtitle" data-lang="en">Feel free to reach out or explore my project repositories below.</p>
+        <div class="modal-contact-list">
+          <a href="mailto:your.email@example.com" class="modal-contact-item">
+            <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg></div>
+            <div class="modal-contact-text"><span class="modal-contact-label">Email</span><span class="modal-contact-value">your.email@example.com</span></div>
+          </a>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="modal-contact-item">
+            <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+            <div class="modal-contact-text"><span class="modal-contact-label">GitHub</span><span class="modal-contact-value">github.com/your-username</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" class="modal-contact-item">
+            <div class="modal-icon"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></div>
+            <div class="modal-contact-text"><span class="modal-contact-label">LinkedIn</span><span class="modal-contact-value">linkedin.com/in/your-username</span></div>
+          </a>
+        </div>
       </div>
     </div>
 
     <!-- ===== 個人簡介 ===== -->
     <header class="hero">
       <div class="hero-inner">
-        <img class="hero-avatar" src="./php00T0an.jpg" alt="伊隆・馬斯克的照片" onerror="this.style.display = 'none'" />
-        <h1 data-lang="zh">伊隆・馬斯克</h1><h1 data-lang="en">Elon Musk</h1>
-        <div class="subtitle" data-lang="zh">企業家｜Tesla 執行長、SpaceX 創辦人暨執行長</div><div class="subtitle" data-lang="en">Entrepreneur | CEO of Tesla, Founder &amp; CEO of SpaceX</div>
+        <img class="hero-avatar" src="./avatar.jpg" alt="個人大頭照" onerror="this.style.display = 'none'" />
+        <h1 data-lang="zh">你的姓名</h1><h1 data-lang="en">Your Name</h1>
+        <div class="subtitle" data-lang="zh">AI 應用開發｜資料分析｜電腦視覺與 LLM 部署</div>
+        <div class="subtitle" data-lang="en">AI Application Developer | Data Analysis | Computer Vision &amp; Local LLM</div>
         <div class="hero-contact">
-          <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg><span data-lang="zh">美國德州</span><span data-lang="en">Texas, USA</span></span>
-          <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> x.com/elonmusk</a><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> tesla.com</a><a href="https://www.spacex.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> spacex.com</a>
+          <span><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" /></svg><span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span></span>
+          <a href="mailto:your.email@example.com"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg> your.email@example.com</a>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg> github.com/your-username</a>
         </div>
         <div class="hero-cta">
-          <button onclick="openContactModal()" class="btn-primary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">公開連結</span><span data-lang="en">Public links</span></button>
-          <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer" class="btn-secondary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">X 個人頁面</span><span data-lang="en">Profile on X</span></a>
+          <button onclick="openContactModal()" class="btn-primary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">聯絡方式</span><span data-lang="en">Contact</span></button>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="btn-secondary"><svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg><span data-lang="zh">GitHub 作品集</span><span data-lang="en">GitHub Portfolio</span></a>
         </div>
       </div>
     </header>
@@ -1125,56 +1074,214 @@
     <!-- ===== 專長 ===== -->
     <div class="container"><div class="section">
       <div class="section-title" data-lang="zh">專長</div><div class="section-title" data-lang="en">Skills</div>
-      <div class="skills-grid"><span class="skill-tag" data-lang="zh">創業</span><span class="skill-tag" data-lang="en">Entrepreneurship</span><span class="skill-tag" data-lang="zh">產品策略</span><span class="skill-tag" data-lang="en">Product strategy</span><span class="skill-tag" data-lang="zh">火箭工程</span><span class="skill-tag" data-lang="en">Rocket engineering</span><span class="skill-tag" data-lang="zh">電動車</span><span class="skill-tag" data-lang="en">Electric vehicles</span><span class="skill-tag" data-lang="zh">電池與儲能</span><span class="skill-tag" data-lang="en">Batteries &amp; energy storage</span><span class="skill-tag" data-lang="zh">太陽能</span><span class="skill-tag" data-lang="en">Solar energy</span><span class="skill-tag" data-lang="zh">軟體開發</span><span class="skill-tag" data-lang="en">Software development</span><span class="skill-tag" data-lang="zh">人工智慧</span><span class="skill-tag" data-lang="en">Artificial intelligence</span><span class="skill-tag" data-lang="zh">製造與量產</span><span class="skill-tag" data-lang="en">Manufacturing at scale</span><span class="skill-tag" data-lang="zh">第一原理思考</span><span class="skill-tag" data-lang="en">First-principles thinking</span><span class="skill-tag" data-lang="zh">物理學</span><span class="skill-tag" data-lang="en">Physics</span><span class="skill-tag" data-lang="zh">經濟學</span><span class="skill-tag" data-lang="en">Economics</span><span class="skill-tag" data-lang="zh">募資</span><span class="skill-tag" data-lang="en">Fundraising</span><span class="skill-tag" data-lang="zh">團隊領導</span><span class="skill-tag" data-lang="en">Leadership</span></div>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">XGBoost / LightGBM</span>
+        <span class="skill-tag">YOLO26</span>
+        <span class="skill-tag" data-lang="zh">資料視覺化與時間序列</span><span class="skill-tag" data-lang="en">Data Visualization &amp; Time Series</span>
+        <span class="skill-tag" data-lang="zh">深度學習與電腦視覺</span><span class="skill-tag" data-lang="en">Deep Learning &amp; Computer Vision</span>
+        <span class="skill-tag" data-lang="zh">Transformer 與 LLM 架構</span><span class="skill-tag" data-lang="en">Transformer &amp; LLM Architectures</span>
+        <span class="skill-tag" data-lang="zh">LLM 微調 (TinyLlama)</span><span class="skill-tag" data-lang="en">LLM Fine-tuning (TinyLlama)</span>
+        <span class="skill-tag" data-lang="zh">RAG 與 AI Agent 設計</span><span class="skill-tag" data-lang="en">RAG &amp; AI Agent Design</span>
+        <span class="skill-tag">Ollama / AnythingLLM</span>
+        <span class="skill-tag">Google Colab</span>
+        <span class="skill-tag">Git / GitHub</span>
+      </div>
     </div></div>
 
-    <!-- ===== 工作經歷 ===== -->
+    <!-- ===== 專案與實作經歷 ===== -->
     <div class="section-alt"><div class="container"><div class="section">
-      <div class="section-title" data-lang="zh">工作經歷</div><div class="section-title" data-lang="en">Work Experience</div>
-      <div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2023 – 至今</span><span data-lang="en">2023 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人</div><div class="timeline-role" data-lang="en">Founder</div><div class="timeline-company">xAI</div><div class="timeline-desc" data-lang="zh"><ul><li>2023 年成立人工智慧公司 xAI</li><li>推出對話式 AI「Grok」</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Founded the artificial-intelligence company xAI in 2023</li><li>Launched the conversational AI “Grok”</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2022 – 至今</span><span data-lang="en">2022 – present</span></span><span class="timeline-location"><span data-lang="zh">美國舊金山</span><span data-lang="en">San Francisco, USA</span></span></div><div class="timeline-role" data-lang="zh">擁有者、執行董事長暨技術長</div><div class="timeline-role" data-lang="en">Owner, Executive Chairman &amp; CTO</div><div class="timeline-company" data-lang="zh">X（原 Twitter）</div><div class="timeline-company" data-lang="en">X (formerly Twitter)</div><div class="timeline-desc" data-lang="zh"><ul><li>2022 年 10 月以約 440 億美元收購 Twitter</li><li>2023 年將平台更名為 X</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Acquired Twitter for about US$44 billion in October 2022</li><li>Rebranded the platform as X in 2023</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2016 – 至今</span><span data-lang="en">2016 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company">Neuralink</div><div class="timeline-desc" data-lang="zh"><ul><li>共同創辦腦機介面公司，開發植入式腦機介面裝置</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded a company developing implantable brain–computer interfaces</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2016 – 至今</span><span data-lang="en">2016 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人</div><div class="timeline-role" data-lang="en">Founder</div><div class="timeline-company">The Boring Company</div><div class="timeline-desc" data-lang="zh"><ul><li>成立隧道工程公司，目標是降低挖掘隧道的成本</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Started a tunnelling company aimed at lowering the cost of digging tunnels</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2004 – 至今</span><span data-lang="en">2004 – present</span></span><span class="timeline-location"><span data-lang="zh">美國德州奧斯汀</span><span data-lang="en">Austin, Texas, USA</span></span></div><div class="timeline-role" data-lang="zh">執行長（2008 年起）；2004 年以董事長身分加入</div><div class="timeline-role" data-lang="en">CEO (since 2008); joined as Chairman in 2004</div><div class="timeline-company">Tesla</div><div class="timeline-desc" data-lang="zh"><ul><li>2004 年領投 A 輪募資並出任董事長，2008 年接任執行長</li><li>陸續推出 Roadster（2008）、Model S（2012）、Model 3（2017）、Model Y（2020）</li><li>2016 年收購 SolarCity，把業務擴展到太陽能與儲能</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Led the Series A round and became Chairman in 2004; took over as CEO in 2008</li><li>Launched the Roadster (2008), Model S (2012), Model 3 (2017) and Model Y (2020)</li><li>Acquired SolarCity in 2016, expanding into solar and energy storage</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span data-lang="zh">2002 – 至今</span><span data-lang="en">2002 – present</span></span><span class="timeline-location"><span data-lang="zh">美國</span><span data-lang="en">USA</span></span></div><div class="timeline-role" data-lang="zh">創辦人、執行長暨首席工程師</div><div class="timeline-role" data-lang="en">Founder, CEO &amp; Chief Engineer</div><div class="timeline-company">SpaceX</div><div class="timeline-desc" data-lang="zh"><ul><li>2008 年 Falcon 1 成為第一枚進入軌道的民間研發液態燃料火箭</li><li>2012 年 Dragon 成為第一艘與國際太空站對接的商業太空船</li><li>2015 年首次讓軌道級火箭的第一節成功垂直降落回收</li><li>2020 年以 Crew Dragon 載送 NASA 太空人前往國際太空站</li><li>建置衛星網路服務 Starlink</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Falcon 1 became the first privately developed liquid-fuel rocket to reach orbit (2008)</li><li>Dragon became the first commercial spacecraft to dock with the International Space Station (2012)</li><li>First propulsive landing of an orbital-class rocket booster (2015)</li><li>Flew NASA astronauts to the ISS aboard Crew Dragon (2020)</li><li>Built the Starlink satellite internet service</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1999 – 2002</span></span><span class="timeline-location"><span data-lang="zh">美國加州帕羅奧圖</span><span data-lang="en">Palo Alto, California, USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company" data-lang="zh">X.com／PayPal</div><div class="timeline-company" data-lang="en">X.com / PayPal</div><div class="timeline-desc" data-lang="zh"><ul><li>1999 年共同創辦線上金融服務公司 X.com</li><li>2000 年與 Confinity 合併，後來更名為 PayPal</li><li>2002 年 eBay 以 15 億美元收購 PayPal</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded the online financial services company X.com in 1999</li><li>Merged with Confinity in 2000; the company was later renamed PayPal</li><li>PayPal was acquired by eBay for US$1.5 billion in 2002</li></ul></div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1995 – 1999</span></span><span class="timeline-location"><span data-lang="zh">美國加州帕羅奧圖</span><span data-lang="en">Palo Alto, California, USA</span></span></div><div class="timeline-role" data-lang="zh">共同創辦人</div><div class="timeline-role" data-lang="en">Co-founder</div><div class="timeline-company">Zip2</div><div class="timeline-desc" data-lang="zh"><ul><li>共同創辦 Zip2，替報社提供線上城市指南與地圖軟體</li><li>1999 年 Compaq 以約 3.07 億美元收購 Zip2</li></ul></div><div class="timeline-desc" data-lang="en"><ul><li>Co-founded Zip2, which provided online city guides and mapping software to newspapers</li><li>Zip2 was acquired by Compaq for about US$307 million in 1999</li></ul></div></div>
+      <div class="section-title" data-lang="zh">專案與實作經歷</div><div class="section-title" data-lang="en">Projects &amp; Experience</div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span data-lang="zh">2026 – 進行中</span><span data-lang="en">2026 – Present</span></span>
+          <span class="timeline-location"><span data-lang="zh">個人專案</span><span data-lang="en">Personal Project</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">YOLO26 車輛損傷偵測與租車比對流程研究</div>
+        <div class="timeline-role" data-lang="en">YOLO26 Vehicle Damage Detection &amp; Rental Comparison Workflow</div>
+        <div class="timeline-company" data-lang="zh">電腦視覺 / LLM 整合</div>
+        <div class="timeline-company" data-lang="en">Computer Vision / LLM Integration</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>於公開資料集完成 YOLO26 基準模型訓練與驗證，並系統化調整 <code>close_mosaic</code>、<code>patience</code>、<code>batch</code>、<code>lr0</code>、<code>optimizer</code> 與 <code>imgsz</code> 等超參數</li>
+            <li>規劃租車取還車前後照片比對流程，涵蓋多角度拍攝、車身/部位分割、影像配準與跨時間 IoU/面積比對</li>
+            <li>研究合成劃痕與負樣本策略以補強資料缺口，並評估結合 VLM/LLM 產出自動化檢測報告的架構與商業授權規範</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Trained and validated a YOLO26 baseline model on a public dataset, systematically tuning hyperparameters including <code>close_mosaic</code>, <code>patience</code>, <code>batch</code>, <code>lr0</code>, <code>optimizer</code>, and <code>imgsz</code></li>
+            <li>Designed a rental check-in/check-out comparison pipeline covering multi-angle capture, part segmentation, image registration, and cross-time IoU/area matching</li>
+            <li>Explored synthetic scratch and hard-negative dataset strategies alongside VLM/LLM-assisted reporting architecture and commercial licensing compliance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span data-lang="zh">2026 – 進行中</span><span data-lang="en">2026 – Present</span></span>
+          <span class="timeline-location"><span data-lang="zh">本地端部署實驗</span><span data-lang="en">Local Deployment Lab</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">受限硬體環境下之本地端 RAG 與 LLM 部署</div>
+        <div class="timeline-role" data-lang="en">Local RAG &amp; LLM Deployment on Constrained Hardware</div>
+        <div class="timeline-company">Ollama / AnythingLLM / NVIDIA RTX 3050 Ti</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>於 NVIDIA RTX 3050 Ti GPU 上建置 Ollama 與 AnythingLLM 本地端檢索增強生成（RAG）工作流程</li>
+            <li>兼顧資料隱私與低延遲推論需求，評估不同量化權重與 GPU 記憶體配置對模型表現的影響</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Built local Retrieval-Augmented Generation (RAG) workflows using Ollama and AnythingLLM on an NVIDIA RTX 3050 Ti GPU</li>
+            <li>Balanced data privacy and low-latency inference by evaluating quantization formats and VRAM constraints</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span data-lang="zh">大學畢業專題</span><span data-lang="en">University Graduation Project</span></span>
+          <span class="timeline-location"><span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">基於 CLIP 與 GPT 的智慧圖文與對話式助理系統設計</div>
+        <div class="timeline-role" data-lang="en">Intelligent Multimodal &amp; Conversational Assistant System Based on CLIP and GPT</div>
+        <div class="timeline-company" data-lang="zh">多模態客服系統開發</div>
+        <div class="timeline-company" data-lang="en">Multimodal Customer Service System</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>結合 CLIP 跨模態向量特徵擷取與微調後的 TinyLlama 語言模型，打造支援圖文查詢的智慧客服系統</li>
+            <li>針對受限硬體資源最佳化推論流程，使系統平均回應延遲維持在 5 秒以內</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Combined CLIP cross-modal vector extraction with a fine-tuned TinyLlama model to build a multimodal customer service assistant</li>
+            <li>Optimized inference pipelines on constrained hardware to keep average system response latency under 5 seconds</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span data-lang="zh">大學社團經歷</span><span data-lang="en">University Club Experience</span></span>
+          <span class="timeline-location"><span data-lang="zh">登山社</span><span data-lang="en">Mountaineering Club</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">裝備管理幹部</div>
+        <div class="timeline-role" data-lang="en">Equipment Manager</div>
+        <div class="timeline-company" data-lang="zh">大學登山社</div>
+        <div class="timeline-company" data-lang="en">University Mountaineering Club</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>負責社團公用裝備盤點、維護與出隊器材調度管理</li>
+            <li>參與多座台灣百岳縱走與登頂行程，培養嚴謹的風險評估、耐力與團隊協作能力</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Managed inventory, maintenance, and expedition allocation for club mountaineering gear</li>
+            <li>Summited multiple Taiwan Baiyue peaks, building structured risk assessment, endurance, and teamwork skills</li>
+          </ul>
+        </div>
+      </div>
 
     </div></div></div>
 
-    <!-- ===== 學歷 ===== -->
+    <!-- ===== 學歷與培訓 ===== -->
     <div class="container"><div class="section">
-      <div class="section-title" data-lang="zh">學歷</div><div class="section-title" data-lang="en">Education</div>
-      <div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1992 – 1997</span></span><span class="timeline-location"><span data-lang="zh">美國費城</span><span data-lang="en">Philadelphia, USA</span></span></div><div class="timeline-role" data-lang="zh">物理學學士、經濟學學士（華頓商學院）</div><div class="timeline-role" data-lang="en">B.A. in Physics; B.S. in Economics (Wharton School)</div><div class="timeline-company" data-lang="zh">賓夕法尼亞大學</div><div class="timeline-company" data-lang="en">University of Pennsylvania</div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1995</span></span><span class="timeline-location"><span data-lang="zh">美國加州</span><span data-lang="en">California, USA</span></span></div><div class="timeline-role" data-lang="zh">材料科學博士班（入學兩天後離開，投入創業）</div><div class="timeline-role" data-lang="en">Ph.D. programme in materials science (left after two days to start a company)</div><div class="timeline-company" data-lang="zh">史丹佛大學</div><div class="timeline-company" data-lang="en">Stanford University</div></div>
-<div class="timeline-item"><div class="timeline-meta"><span class="timeline-date"><span>1990 – 1992</span></span><span class="timeline-location"><span data-lang="zh">加拿大安大略省京斯頓</span><span data-lang="en">Kingston, Ontario, Canada</span></span></div><div class="timeline-role" data-lang="zh">大學部（之後轉學至賓夕法尼亞大學）</div><div class="timeline-role" data-lang="en">Undergraduate studies (transferred to the University of Pennsylvania)</div><div class="timeline-company" data-lang="zh">皇后大學</div><div class="timeline-company" data-lang="en">Queen&#x27;s University</div></div>
-
+      <div class="section-title" data-lang="zh">學歷與培訓</div><div class="section-title" data-lang="en">Education &amp; Training</div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>[就學年份，如 2022 – 2026]</span></span>
+          <span class="timeline-location"><span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">[你的科系與學位]</div>
+        <div class="timeline-role" data-lang="en">[Your Major &amp; Degree]</div>
+        <div class="timeline-company" data-lang="zh">[你的大學名稱]</div>
+        <div class="timeline-company" data-lang="en">[Your University Name]</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>修習 AI 實作與深度學習課程，建立 Transformer / LLM 架構、Python 與 PyTorch 實作基礎</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Completed coursework in AI implementation and deep learning, building strong foundations in Transformer/LLM architectures, Python, and PyTorch</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date"><span>2026</span></span>
+          <span class="timeline-location"><span data-lang="zh">台灣</span><span data-lang="en">Taiwan</span></span>
+        </div>
+        <div class="timeline-role" data-lang="zh">AI 與資料分析專業技術培訓課程</div>
+        <div class="timeline-role" data-lang="en">Specialized Technical Training in AI &amp; Data Analysis</div>
+        <div class="timeline-company" data-lang="zh">[培訓單位名稱，若無可刪除]</div>
+        <div class="timeline-company" data-lang="en">[Training Provider Name]</div>
+        <div class="timeline-desc" data-lang="zh">
+          <ul>
+            <li>涵蓋 Pandas 資料清理與時間序列處理、資料視覺化與分析、OpenCV 影像處理</li>
+            <li>完成深度學習影像分類、XGBoost、LightGBM 與 AI Agent 設計實務訓練</li>
+          </ul>
+        </div>
+        <div class="timeline-desc" data-lang="en">
+          <ul>
+            <li>Covered Pandas data cleaning and time series processing, data visualization, and OpenCV image processing</li>
+            <li>Completed hands-on training in deep learning image classification, XGBoost, LightGBM, and AI Agent design</li>
+          </ul>
+        </div>
+      </div>
     </div></div>
 
     <!-- ===== 語言 ===== -->
     <div class="section-alt"><div class="container"><div class="section">
       <div class="section-title" data-lang="zh">語言</div><div class="section-title" data-lang="en">Languages</div>
-      <div class="languages-grid"><div class="lang-card"><div class="name" data-lang="zh">英文</div><div class="name" data-lang="en">English</div><div class="level" data-lang="zh">母語</div><div class="level" data-lang="en">Native</div><div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div></div></div>
+      <div class="languages-grid">
+        <div class="lang-card">
+          <div class="name" data-lang="zh">中文（繁體）</div><div class="name" data-lang="en">Traditional Chinese</div>
+          <div class="level" data-lang="zh">母語</div><div class="level" data-lang="en">Native</div>
+          <div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+        </div>
+        <div class="lang-card">
+          <div class="name" data-lang="zh">英文</div><div class="name" data-lang="en">English</div>
+          <div class="level" data-lang="zh">可依實際程度調整（如：讀寫中等）</div><div class="level" data-lang="en">Adjust as needed (e.g., Intermediate)</div>
+          <div class="lang-dots"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+        </div>
+      </div>
     </div></div></div>
 
     <!-- ===== 其他 ===== -->
     <div class="container"><div class="section">
       <div class="section-title" data-lang="zh">其他</div><div class="section-title" data-lang="en">Other</div>
-      <div class="extras-list"><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">1971 年生於南非普利托利亞</span><span data-lang="en">Born in Pretoria, South Africa, in 1971</span></div><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">2015 年共同創辦 OpenAI，2018 年離開董事會</span><span data-lang="en">Co-founded OpenAI in 2015; left its board in 2018</span></div><div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">2006 年起擔任 SolarCity 董事長，直到 2016 年併入 Tesla</span><span data-lang="en">Chairman of SolarCity from 2006 until its 2016 merger into Tesla</span></div></div>
+      <div class="extras-list">
+        <div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">興趣：登山（多座百岳）、跑步、單車</span><span data-lang="en">Hobbies: Mountaineering (Taiwan Baiyue), Running, Cycling</span></div>
+        <div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">學習風格：注重第一原理與受限硬體下的低延遲落地部署</span><span data-lang="en">Mindset: First-principles learning &amp; pragmatic low-latency deployment</span></div>
+        <div class="extra-tag"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg><span data-lang="zh">證照規劃：預計 2027 年報考「AI應用規劃師」</span><span data-lang="en">Certification Plan: AI Application Planner exam (2027)</span></div>
+      </div>
     </div></div>
 
     <!-- ===== 重要里程碑 ===== -->
     <div class="section-alt"><div class="container"><div class="section">
       <div class="section-title" data-lang="zh">重要里程碑</div><div class="section-title" data-lang="en">Milestones</div>
-      <div class="refs-grid"><div class="ref-card"><div class="ref-header"><div class="ref-name">1999</div><div class="ref-company" data-lang="zh">Zip2 由 Compaq 收購</div><div class="ref-company" data-lang="en">Zip2 acquired by Compaq</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2002</div><div class="ref-company" data-lang="zh">PayPal 由 eBay 收購；創辦 SpaceX</div><div class="ref-company" data-lang="en">PayPal acquired by eBay; founded SpaceX</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2008</div><div class="ref-company" data-lang="zh">Falcon 1 進入軌道；接任 Tesla 執行長</div><div class="ref-company" data-lang="en">Falcon 1 reaches orbit; becomes Tesla CEO</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2012</div><div class="ref-company" data-lang="zh">Dragon 與國際太空站對接；Model S 上市</div><div class="ref-company" data-lang="en">Dragon docks with the ISS; Model S launches</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2015</div><div class="ref-company" data-lang="zh">火箭第一節首次成功降落回收</div><div class="ref-company" data-lang="en">First landing of an orbital booster</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2020</div><div class="ref-company" data-lang="zh">Crew Dragon 首次載人飛行</div><div class="ref-company" data-lang="en">First crewed Crew Dragon flight</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2022</div><div class="ref-company" data-lang="zh">收購 Twitter</div><div class="ref-company" data-lang="en">Acquires Twitter</div></div></div><div class="ref-card"><div class="ref-header"><div class="ref-name">2023</div><div class="ref-company" data-lang="zh">成立 xAI</div><div class="ref-company" data-lang="en">Founds xAI</div></div></div></div>
+      <div class="refs-grid">
+        <div class="ref-card"><div class="ref-header"><div class="ref-name" data-lang="zh">畢業專題完成</div><div class="ref-name" data-lang="en">Graduation Project</div><div class="ref-company" data-lang="zh">CLIP + TinyLlama 多模態客服，平均延遲 &lt; 5 秒</div><div class="ref-company" data-lang="en">CLIP + TinyLlama assistant, &lt; 5s avg. latency</div></div></div>
+        <div class="ref-card"><div class="ref-header"><div class="ref-name">2026</div><div class="ref-company" data-lang="zh">完成 AI 與資料分析技術培訓（Pandas / OpenCV / XGBoost / AI Agent）</div><div class="ref-company" data-lang="en">Completed AI &amp; Data Analysis training coursework</div></div></div>
+        <div class="ref-card"><div class="ref-header"><div class="ref-name">2026.12</div><div class="ref-company" data-lang="zh">獲日月光半導體「智慧製造發展中心 Data Analysis 組」實習面試邀請</div><div class="ref-company" data-lang="en">Internship interview invite: ASE Smart Manufacturing Data Analysis</div></div></div>
+        <div class="ref-card"><div class="ref-header"><div class="ref-name">2027</div><div class="ref-company" data-lang="zh">規劃報考 AI 應用規劃師證照</div><div class="ref-company" data-lang="en">Planned AI Application Planner certification</div></div></div>
+      </div>
     </div></div></div>
 
     <footer class="footer">
-      <span data-lang="zh">教學用範例履歷，依公開資料整理，並非本人製作或授權。</span><span data-lang="en">Sample résumé for teaching, compiled from public information; not made or endorsed by the person shown.</span>
+      <span data-lang="zh">© 2026 你的姓名｜個人履歷</span><span data-lang="en">© 2026 Your Name | Personal Résumé</span>
     </footer>
 
     <script>
-      var TITLE = { zh: "伊隆・馬斯克｜履歷範例", en: "Elon Musk – Sample Résumé" };
+      var TITLE = { zh: "你的姓名｜AI 與資料分析履歷", en: "Your Name – AI & Data Analysis Résumé" };
       // 語言切換
       function setLang(lang) {
         document.body.classList.toggle("en", lang === "en");
